@@ -46,7 +46,7 @@ import re
 def excluded(r):
     """回傳排除原因，None 表示保留。"""
     name = (r["c"] or "") + r["t"]
-    if re.match(r"^(1房|開放式|1廳1衛)", r["l"]) or re.search(r"一房|1房|套房", r["t"]):
+    if re.match(r"^(1房|開放式|1廳1衛)", r["l"]) or re.search(r"一房|(?<![\d+＋])1房|套房", r["t"]):  # 「2+1房」「3+1房」是多房，不算一房
         return "一房屋型"
     if r["d"] in ("板橋", "新莊") and "超級城市" in name:
         return "超級城市"
